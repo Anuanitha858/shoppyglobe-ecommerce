@@ -1,0 +1,116 @@
+
+/* =====================================
+   HOME PAGE - GENERAL STYLING
+===================================== */
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f7fb;
+    color: #1e293b;
+}
+
+h3 {
+    color: #173b72;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   PRIVACY DEMO SECTIONS
+===================================== */
+
+div:has(> button[data-amp-mask]),
+div:has(> input[data-private]),
+div[data-amp-block] {
+    background-color: #ffffff;
+    border: 1px solid #dce5f2;
+    border-radius: 12px;
+    padding: 22px !important;
+    margin: 20px;
+    box-shadow: 0 3px 12px rgba(30, 60, 100, 0.07);
+}
+
+/* =====================================
+   DEMO BUTTONS
+===================================== */
+
+button[data-amp-mask] {
+    background-color: #1769d2;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button[data-amp-mask]:hover {
+    background-color: #104fa5;
+}
+
+/* =====================================
+   SESSION REPLAY INPUT FIELDS
+===================================== */
+
+input[data-private] {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+input[data-private]:focus {
+    border-color: #1769d2;
+    box-shadow: 0 0 0 3px rgba(23, 105, 210, 0.12);
+}
+
+/* =====================================
+   CONTENT BLOCKING DEMO
+===================================== */
+
+div[data-amp-block] {
+    background-color: #fff4f4;
+    border: 1px solid #f3caca;
+}
+
+div[data-amp-block] h3 {
+    color: #b42318;
+}
+
+div[data-amp-block] p {
+    color: #8a2525;
+    font-weight: 500;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+    div:has(> button[data-amp-mask]),
+    div:has(> input[data-private]),
+    div[data-amp-block] {
+        margin: 12px;
+        padding: 16px !important;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+    input[data-private] {
+        max-width: 100%;
+    }
+}
