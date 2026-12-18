@@ -5,7 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import {
     trackEvent,
     identifyUser,
-    startNewSession
+    startNewSession,
+    logAmplitudeIdentity
 } from '../analytics/amplitude';
 
 import './Login.css';
@@ -14,6 +15,7 @@ export default function Login() {
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [demoUser, setDemoUser] = useState('Anitha');
     const [error, setError] = useState('');
 
     const navigate = useNavigate();
@@ -74,17 +76,24 @@ export default function Login() {
 
         setError('');
 
-        // Save demo login status
-        localStorage.setItem('shoppyglobe_logged_in', 'true');
+        const selectedUser = demoUser === 'Ramya'
+            ? { name: 'Ramya', userId: 'Ramya_102' }
+            : { name: 'Anitha', userId: 'Anitha_101' };
 
-        // Set demo user identity in Amplitude
-        const demoUserId = 'demo_session_replay_attribution_test';
-        identifyUser(demoUserId);
+        // Save the demo authentication state and selected identity.
+        localStorage.setItem('shoppyglobe_logged_in', 'true');
+        localStorage.setItem('shoppyglobe_user_name', selectedUser.name);
+        localStorage.setItem('shoppyglobe_user_id', selectedUser.userId);
+
+        // Assign the selected identity before tracking authenticated activity.
+        identifyUser(selectedUser.userId);
+        logAmplitudeIdentity('Login', selectedUser.name);
 
         // EV004: Login Successful
         trackEvent('Login Successful', {
             login_method: 'email',
-            user_type: 'demo_user'
+            user_type: 'demo_user',
+            user_name: selectedUser.name
         });
 
         // Start a separate Amplitude session after successful login
@@ -104,6 +113,18 @@ export default function Login() {
                 <p>Login to continue shopping.</p>
 
                 <form onSubmit={handleSubmit} noValidate>
+
+                    <div className="form-group">
+                        <label htmlFor="demo-user">Demo user</label>
+                        <select
+                            id="demo-user"
+                            value={demoUser}
+                            onChange={(event) => setDemoUser(event.target.value)}
+                        >
+                            <option value="Anitha">Anitha (Anitha_101)</option>
+                            <option value="Ramya">Ramya (Ramya_102)</option>
+                        </select>
+                    </div>
 
                     {/* Email */}
                     <div className="form-group">

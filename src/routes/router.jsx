@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- This module exports the route object, not a React component. */
 // import { lazy, Suspense } from "react";
 // import { createBrowserRouter, Outlet } from "react-router-dom";
 
@@ -70,6 +71,7 @@ const Login = lazy(() => import("../pages/Login"));
 const ProductDetail = lazy(() => import("../components/ProductDetail/ProductDetail"));
 const CartPage = lazy(() => import("../pages/CartPage"));
 const Checkout = lazy(() => import("../components/Checkout/Checkout"));
+const AutocaptureLab = lazy(() => import("../pages/AutocaptureLab"));
 const NotFound = lazy(() => import("../components/NotFound/NotFound"));
 
 // Check whether the user is logged in
@@ -110,9 +112,16 @@ export const router = createBrowserRouter([
     {
         path: "/login",
         element: (
-            <Suspense fallback={<div className="page-loader">Loading Login...</div>}>
-                <Login />
-            </Suspense>
+            <>
+                <Suspense fallback={<div className="page-loader">Loading ShoppyGlobe...</div>}>
+                    <Header />
+                </Suspense>
+                <main className="container">
+                    <Suspense fallback={<div className="page-loader">Loading Login...</div>}>
+                        <Login />
+                    </Suspense>
+                </main>
+            </>
         )
     },
 
@@ -140,6 +149,10 @@ export const router = createBrowserRouter([
             {
                 path: "checkout",
                 element: <Checkout />
+            },
+            {
+                path: "autocapture-lab",
+                element: <AutocaptureLab />
             }
         ]
     },

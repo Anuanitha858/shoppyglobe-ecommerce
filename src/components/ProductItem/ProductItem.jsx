@@ -1,5 +1,6 @@
 
 import PropTypes from "prop-types";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { addToCart } from "../../redux/cartSlice";
@@ -8,11 +9,13 @@ import "./ProductItem.css";
 
 function ProductItem({ product }) {
     const dispatch = useDispatch();
+    const [added, setAdded] = useState(false);
 
     // EV009: Product Added To Cart
     const handleAddToCart = () => {
 
         dispatch(addToCart(product));
+        setAdded(true);
 
         trackEvent("Product Added To Cart", {
             product_id: product.id,
@@ -31,6 +34,8 @@ function ProductItem({ product }) {
             <Link
                 to={`/products/${product.id}`}
                 className="product-image-link"
+                data-amp-track-action="view_product"
+                data-amp-track-product-id={product.id}
             >
                 <img
                     src={product.thumbnail}
@@ -46,7 +51,7 @@ function ProductItem({ product }) {
                 </p>
 
                 <h2>
-                    <Link to={`/products/${product.id}`}>
+                    <Link to={`/products/${product.id}`} data-amp-track-action="view_product" data-amp-track-product-id={product.id}>
                         {product.title}
                     </Link>
                 </h2>
@@ -58,8 +63,12 @@ function ProductItem({ product }) {
                 <button
                     type="button"
                     onClick={handleAddToCart}
+                    data-amp-track-action="add_to_cart"
+                    data-amp-track-section="product_details"
+                    data-amp-track-product-id={product.id}
+                    aria-live="polite"
                 >
-                    Add to Cart
+                    {added ? "Added to Cart" : "Add to Cart"}
                 </button>
 
             </div>

@@ -12,6 +12,14 @@
     backdrop-filter: blur(8px); 
 }
 
+.site-header--compact {
+    grid-template-columns: auto 1fr;
+}
+
+.site-header--compact nav {
+    justify-self: start;
+}
+
 .brand { 
     font-size: 1.35rem; 
     font-weight: 900; 
@@ -19,11 +27,69 @@
 
 .site-header nav { 
     display: flex; 
+    align-items: center;
     gap: 1rem; 
 }
 
-.site-header nav a:hover { 
-    text-decoration: underline; 
+.site-header nav a {
+    border-radius: 8px;
+    padding: .45rem .65rem;
+    color: #38475b;
+    font-size: .92rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.site-header nav a:hover {
+    background: #f0f3f7;
+    color: #174b91;
+}
+
+.site-header nav a.nav-current {
+    background: #2356a3;
+    color: #fff;
+    box-shadow: 0 2px 5px #193c702e;
+}
+
+.site-header nav a.nav-current:hover {
+    background: #1b478b;
+    color: #fff;
+}
+
+.site-header nav a:focus-visible {
+    outline: 3px solid #8bb9f2;
+    outline-offset: 2px;
+}
+
+.site-header .logout-button {
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    padding: .45rem .65rem;
+    background: #fff;
+    color: #38475b;
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.site-header .logout-button:hover {
+    background: #f0f3f7;
+    color: #174b91;
+}
+
+.site-header .signed-in-user {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .4rem .65rem;
+    border: 1px solid #cbdaf0;
+    border-radius: 999px;
+    background: #eef4fc;
+    color: #344a67;
+    font-size: .82rem;
+    white-space: nowrap;
 }
 
 .cart-link span { 
@@ -36,6 +102,11 @@
     background: #18202a; 
     color: white; 
     font-size: .75rem; 
+}
+
+.cart-link.nav-current span {
+    background: #fff;
+    color: #2356a3;
 }
 
 .search-box input { 
@@ -52,4 +123,9 @@
     .search-box { 
         grid-column: 1 / -1; 
     } 
+
+    .site-header nav {
+        flex-wrap: wrap;
+        gap: .35rem;
+    }
 }

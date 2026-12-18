@@ -14,6 +14,7 @@ button, input, textarea { font: inherit; }
 button, .button-link { cursor: pointer; border: 0; border-radius: 10px; padding: .75rem 1rem; background: #18202a; color: white; font-weight: 700; }
 button:disabled { opacity: .45; cursor: not-allowed; }
 .container { width: min(1180px, calc(100% - 2rem)); margin: 2rem auto; min-height: 70vh; }
+[id] { scroll-margin-top: 100px; }
 footer { text-align: center; padding: 2rem; color: #667085; }
 .status, .page-loader, .empty-state { padding: 4rem 1rem; text-align: center; }
 .error { color: #b42318; }

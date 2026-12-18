@@ -7,7 +7,7 @@ import { trackEvent } from "../../analytics/amplitude";
 import ProductItem from "../ProductItem/ProductItem";
 import "./ProductList.css";
 
-function ProductList({ products, loading, error }) {
+function ProductList({ products, loading, error, heading = "Explore products", category = "" }) {
 
     const query = useSelector(selectSearchQuery).trim().toLowerCase();
 
@@ -20,6 +20,7 @@ function ProductList({ products, loading, error }) {
 
             const filteredCount = products.filter((product) =>
                 `${product.title} ${product.category}`.toLowerCase().includes(query)
+                && (!category || product.category?.toLowerCase() === category.toLowerCase())
             ).length;
 
             trackEvent("Product Searched", {
@@ -31,7 +32,7 @@ function ProductList({ products, loading, error }) {
             lastTrackedQuery.current = query;
         }
 
-    }, [query, products]);
+    }, [query, products, category]);
 
     if (loading) return <p className="status">Loading products...</p>;
 
@@ -39,12 +40,13 @@ function ProductList({ products, loading, error }) {
 
     const filteredProducts = products.filter((product) =>
         `${product.title} ${product.category}`.toLowerCase().includes(query)
+        && (!category || product.category?.toLowerCase() === category.toLowerCase())
     );
 
     return (
         <section>
             <div className="section-heading">
-                <h1>Explore products</h1>
+                <h1>{heading}</h1>
                 <p>
                     {filteredProducts.length} product
                     {filteredProducts.length === 1 ? "" : "s"} found
@@ -75,7 +77,9 @@ ProductList.propTypes = {
         })
     ).isRequired,
     loading: PropTypes.bool.isRequired,
-    error: PropTypes.string
+    error: PropTypes.string,
+    heading: PropTypes.string,
+    category: PropTypes.string
 };
 
 export default ProductList;
